@@ -76,10 +76,10 @@ export const portfolioConfig: PortfolioConfig = {
   profile: {
     name: 'Shubhranshu Pandey',
     firstName: 'Shubhranshu Pandey',
-    title: 'Software Developer',
-    subtitle: 'Developer · DevOps Enthusiast · Problem Solver',
-    bio: 'CS&E graduate with a passion for DevOps, cloud infrastructure, and full-stack development.',
-    longBio: `I'm a Computer Science & Engineering graduate from Lovely Professional University with a strong interest in DevOps, cloud infrastructure, and full-stack development. I enjoy automating workflows, deploying and managing cloud environments on AWS and Azure, working with Linux systems, and building practical software end-to-end.`,
+    title: 'DevOps Engineer',
+    subtitle: 'DevOps Engineer · Developer · Problem Solver',
+    bio: 'DevOps Engineer. I love building things and helping others.',
+    longBio: `At the start of my academic journey in Computer Science, I began building practical, real-world projects with a strong focus on cloud and DevOps fundamentals. I enjoy working with technologies like AWS, Azure, Docker, Linux, and CI/CD tools to design reliable and scalable systems. Through hands-on projects, formal training, and my DevOps internship experience, I have developed a solid understanding of automation, cloud infrastructure, containerization, CI/CD, and deployment workflows. I enjoy continuously learning and applying engineering principles to solve real problems efficiently.`,
     location: 'Bangalore, India',
     email: 'shubhranshu.pro@gmail.com',
     avatar: '/shubhranshu.jpg',
@@ -107,7 +107,7 @@ export const portfolioConfig: PortfolioConfig = {
       logo: '/mphasis.png',
       position: 'Associate Software Engineer Intern (DevOps)',
       startDate: 'Jan 2026',
-      endDate: 'Jan 2026',
+      endDate: 'Apr 2026',
       description:
         'Completed hands-on training on DevOps tools including Linux, Docker, Jenkins, Git, Terraform, and Nagios.',
       technologies: [
@@ -225,7 +225,7 @@ export const portfolioConfig: PortfolioConfig = {
     },
     {
       category: 'DevOps & Cloud',
-      skills: ['AWS', 'Microsoft Azure', 'Docker', 'Linux', 'Terraform', 'Jenkins', 'Kubernetes'],
+      skills: ['AWS', 'Microsoft Azure', 'Docker', 'Linux', 'Terraform', 'Jenkins', 'Kubernetes', 'CI/CD', 'Prometheus', 'Grafana'],
     },
     {
       category: 'Databases',
@@ -245,9 +245,9 @@ export const portfolioConfig: PortfolioConfig = {
   // INTERESTS
   // ----------------------------------------------------------
   interests: [
+    'Cloud & DevOps',
     'Open Source',
     'System Design',
     'Developer Tooling',
-    'Cloud & DevOps',
   ],
 };

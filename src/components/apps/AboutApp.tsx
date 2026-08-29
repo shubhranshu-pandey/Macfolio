@@ -35,8 +35,8 @@ const EDUCATION = [
     degree: 'Bachelor of Technology – Computer Science & Engineering',
     institution: 'Lovely Professional University',
     location: 'Punjab, India',
-    grade: 'CGPA: 7.43',
-    period: 'Aug 2022 – Jul 2026',
+    grade: 'CGPA: 7.39',
+    period: 'Aug 2022 – Aug 2026',
     logo: '/lpu.png',
   },
 ];

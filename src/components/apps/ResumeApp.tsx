@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, Eye, FileText, Info } from 'lucide-react';
+import { Download, Eye, FileText } from 'lucide-react';
 import { AppShell, type AppSection } from '@/components/window/AppShell';
 import { portfolioConfig } from '@/config/portfolio';
 
@@ -9,16 +9,13 @@ const C = {
   cardBorder: 'rgba(255,255,255,0.08)',
   sectionTitle: 'rgba(255,255,255,0.36)',
   textPrimary: 'rgba(255,255,255,0.88)',
-  textSecondary: 'rgba(255,255,255,0.55)',
   textMuted: 'rgba(255,255,255,0.36)',
   btnBg: 'rgba(255,255,255,0.07)',
   btnBgHov: 'rgba(255,255,255,0.12)',
   btnBorder: 'rgba(255,255,255,0.10)',
-  // Primary action button — macOS blue, not purple
   blueBg: 'rgba(10,132,255,0.85)',
   blueBorder: 'rgba(10,132,255,0.35)',
   font: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif',
-  mono: '"SF Mono", "Fira Code", ui-monospace, monospace',
 };
 
 const SECTIONS: AppSection[] = [
@@ -70,13 +67,14 @@ export function ResumeApp() {
                   Resume not configured
                 </h3>
                 <p style={{ fontSize: '12px', color: C.textMuted, margin: 0, maxWidth: '280px', lineHeight: 1.6, fontFamily: C.font }}>
-                  Set <code style={{ fontFamily: C.mono, background: C.cardBg, padding: '1px 5px', borderRadius: '4px' }}>resume.url</code> in{' '}
-                  <code style={{ fontFamily: C.mono, background: C.cardBg, padding: '1px 5px', borderRadius: '4px' }}>portfolioConfig</code>.
+                  Set <code style={{ fontFamily: 'monospace', background: C.cardBg, padding: '1px 5px', borderRadius: '4px' }}>resume.url</code> in{' '}
+                  <code style={{ fontFamily: 'monospace', background: C.cardBg, padding: '1px 5px', borderRadius: '4px' }}>portfolioConfig</code>.
                 </p>
               </div>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
+
               {/* File card */}
               <div style={{
                 width: '100%', maxWidth: '340px', borderRadius: '14px', padding: '24px',
@@ -98,28 +96,15 @@ export function ResumeApp() {
                 </div>
               </div>
 
-              {/* Notice */}
-              <div style={{
-                width: '100%', maxWidth: '340px',
-                display: 'flex', alignItems: 'flex-start', gap: '8px',
-                padding: '12px 14px', borderRadius: '10px',
-                background: C.cardBg, border: `1px solid ${C.cardBorder}`,
-              }}>
-                <Info size={13} style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0, marginTop: '1px' }} />
-                <p style={{ fontSize: '12px', color: C.textSecondary, lineHeight: 1.6, margin: 0, fontFamily: C.font }}>
-                  Google Drive files can't be embedded directly. Use the buttons below to open or download.
-                </p>
-              </div>
-
-              {/* Actions */}
+              {/* Actions — no notice banner, straight to buttons */}
               <div style={{ display: 'flex', gap: '10px' }}>
                 <a href={viewUrl} target="_blank" rel="noopener noreferrer"
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '7px',
                     padding: '8px 18px', borderRadius: '10px',
-                    fontSize: '13px', fontWeight: 500, color: C.textSecondary,
+                    fontSize: '13px', fontWeight: 500, color: 'rgba(255,255,255,0.55)',
                     background: C.btnBg, border: `1px solid ${C.btnBorder}`,
-                    textDecoration: 'none', fontFamily: C.font,
+                    textDecoration: 'none', fontFamily: C.font, cursor: 'pointer',
                   }}
                 >
                   <Eye size={14} /> Open in Drive
@@ -136,6 +121,7 @@ export function ResumeApp() {
                   <Download size={14} /> Download PDF
                 </button>
               </div>
+
             </div>
           )}
         </section>
