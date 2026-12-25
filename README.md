@@ -10,16 +10,18 @@ A personal developer portfolio that looks and feels like a native macOS desktop 
 
 - **macOS desktop UI** — draggable windows with traffic-light controls, a Dock, and a top menu bar
 - **Window manager** — open, close, minimize, maximize, and focus multiple apps at once
-- **Resizable & draggable windows** — drag by the title bar, snap to maximize, restore to previous position
+- **Resizable & draggable windows** — drag by the title bar, resize from the lower-right corner, double-click the title bar to zoom, restore to previous position
+- **Spotlight** — click Search or press ⌘K / Ctrl+K to find apps, posts and links. Use the arrow keys and Enter to open a result.
+- **Window menu** — switch apps, restore minimized windows or show the desktop.
 - **Six built-in apps**
   - **About Me** — profile, skills, education, certifications
   - **Experience** — work history timeline with company logos
   - **Projects** — filterable project grid with detail overlays
   - **Resume** — view or download PDF from Google Drive
-  - **Contact** — social links and message form
+  - **Contact** — social links and an email shortcut
   - **Terminal** — interactive terminal with real commands (`help`, `whoami`, `cat`, `neofetch`, and more)
 - **Neutral macOS Tahoe dark graphite** appearance inside every window — no purple UI wash
-- **Wallpaper switcher** — cycle through bundled wallpapers from the desktop
+- **Wallpaper switcher** — choose a bundled wallpaper from Control Center or View. The selection is saved locally.
 - **Fully responsive** — windows go full-screen on mobile viewports
 - **Single config file** — all content (bio, jobs, projects, skills, links) lives in one place
 
@@ -164,6 +166,7 @@ The in-browser terminal supports:
 | Command          | Description             |
 | ---------------- | ----------------------- |
 | `help`           | List all commands       |
+| `blog` / `resume` | Blog and résumé URLs |
 | `whoami`         | Name and title          |
 | `ls`             | List portfolio sections |
 | `cat about`      | Show bio                |

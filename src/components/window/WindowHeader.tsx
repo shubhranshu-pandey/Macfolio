@@ -99,7 +99,9 @@ export function WindowHeader({
         borderTopRightRadius: 'inherit',
       }}
       onMouseDown={handleMouseDown}
-      onDoubleClick={isMobile ? undefined : onMaximize}
+      onDoubleClick={e => {
+        if (!isMobile && !(e.target as HTMLElement).closest('button')) onMaximize();
+      }}
     >
       {/* Traffic lights — z-index so they sit above the absolute title */}
       <div data-window-controls style={{ position: 'relative', zIndex: 1 }}>

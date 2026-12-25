@@ -17,9 +17,7 @@ type FilterStatus = 'all' | Project['status'];
 const FILTER_SECTIONS: AppSection[] = [
   { key: 'all', label: 'All Projects' },
   { key: 'completed', label: 'Completed' },
-  { key: 'in-progress', label: 'In Progress' },
-  { key: 'live', label: 'Live' },
-  { key: 'archived', label: 'Archived' },
+  { key: 'planned', label: 'Planned' },
 ];
 
 export function ProjectsApp() {
@@ -51,7 +49,7 @@ export function ProjectsApp() {
             No projects found.
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px,100%), 1fr))', gap: '16px' }}>
             {visible.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

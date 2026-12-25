@@ -44,7 +44,7 @@ const T = {
   separator: 'rgba(84, 84, 88, 0.55)',   // #545458
 
   // Sidebar item
-  itemActive: 'rgba(255,255,255,0.12)',
+  itemActive: '#086acf',
   itemHover: 'rgba(255,255,255,0.06)',
   textActive: '#F5F5F7',
   textDefault: 'rgba(255,255,255,0.56)',
@@ -86,14 +86,16 @@ function SidebarToggleIcon({ mirrored }: { mirrored?: boolean }) {
 }
 
 export function AppShell({ sections, activeSection, onSection, children }: AppShellProps) {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 768);
   const [btnHovered, setBtnHovered] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
   const handleNav = useCallback(
     (key: string) => {
       onSection(key);
+      if (window.innerWidth < 768) setSidebarOpen(false);
       const el = contentRef.current?.querySelector(`#section-${key}`);
+      if (!el) contentRef.current?.scrollTo({top:0});
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
     [onSection]
@@ -140,18 +142,21 @@ export function AppShell({ sections, activeSection, onSection, children }: AppSh
         >
           <SidebarToggleIcon mirrored={!sidebarOpen} />
         </button>
+        <span className="truncate text-xs font-medium text-white/75">
+          {sections.find(section => section.key === activeSection)?.label}
+        </span>
       </div>
 
       {/* ── Body: sidebar + content ────────────────────────────────────────── */}
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden', minHeight: 0 }}>
 
         {/* Sidebar */}
-        <aside
+        <aside hidden={!sidebarOpen} className="app-sidebar"
           style={{
             width: sidebarOpen ? `${SIDEBAR_WIDTH}px` : '0px',
             flexShrink: 0,
             overflow: 'hidden',
-            display: 'flex',
+            display: sidebarOpen ? 'flex' : 'none',
             flexDirection: 'column',
             background: T.sidebarBg,
             borderRight: sidebarOpen ? `1px solid ${T.separator}` : 'none',
@@ -179,7 +184,7 @@ export function AppShell({ sections, activeSection, onSection, children }: AppSh
 
         {/* Content */}
         <div
-          ref={contentRef}
+          ref={contentRef} data-app-body
           className="custom-scrollbar"
           style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', minWidth: 0 }}
         >

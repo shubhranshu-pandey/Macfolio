@@ -95,7 +95,7 @@ function ExperienceCard({ exp }: { exp: Experience }) {
               {exp.position}
             </h3>
             <p style={{ fontSize: '12px', color: C.textSecondary, margin: '3px 0 0', fontFamily: C.font }}>
-              {exp.company}
+              {exp.company}{exp.id === "current" && <span className="tech-tag ml-2">Fulltime</span>}
             </p>
           </div>
           <span style={{
@@ -139,7 +139,7 @@ export function ExperienceApp() {
 
   const sections: AppSection[] = [
     { key: 'overview', label: 'Overview' },
-    ...experience.map((exp) => ({ key: exp.id, label: exp.company })),
+    ...experience.map((exp) => ({ key: exp.id, label: exp.id === "current" ? "Mphasis · Fulltime" : exp.id === "exp-1" ? "Mphasis · Intern" : exp.id === "exp-2" ? "Freelance" : exp.company })),
   ];
 
   return (
@@ -162,6 +162,8 @@ export function ExperienceApp() {
         {/* ── Timeline ── */}
         {experience.map((exp) => (
           <section key={exp.id} id={`section-${exp.id}`}>
+            {exp.id === 'exp-2' && <h2 className="app-section-title">Freelance</h2>}
+            {exp.id === 'exp-3' && <h2 className="app-section-title">Training</h2>}
             <ExperienceCard exp={exp} />
           </section>
         ))}

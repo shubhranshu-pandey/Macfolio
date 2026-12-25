@@ -61,9 +61,9 @@ function clampPosition(
   const { w, h } = getViewport();
   const TOPBAR_HEIGHT = 32;
   const DOCK_HEIGHT = 96;
-  const MARGIN = 20;
+  const MARGIN = Math.min(size.width, 130);
   return {
-    x: Math.min(Math.max(pos.x, -size.width + MARGIN), w - MARGIN),
+    x: Math.min(Math.max(pos.x, 0), w - MARGIN),
     y: Math.min(Math.max(pos.y, TOPBAR_HEIGHT + 4), h - DOCK_HEIGHT - 40),
   };
 }
@@ -151,13 +151,12 @@ function windowReducer(
       next.set(action.id, {
         ...win,
         isMinimized: false,
-        isMaximized: false,
         zIndex: getMaxZ(next) + 1,
       });
       break;
     }
     case 'FOCUS': {
-      if (!win) break;
+      if (!win || (win.zIndex === getMaxZ(next) && !win.isMinimized)) return state;
       next.set(action.id, { ...win, zIndex: getMaxZ(next) + 1, isMinimized: false });
       break;
     }

@@ -11,8 +11,7 @@
  *
  * MAGNIFICATION
  * ═════════════
- * Direct DOM writes via pointermove → rAF.  Centers are read after clearing
- * all transforms so getBoundingClientRect() returns unscaled positions.
+ * Direct DOM writes via pointermove → rAF.  Centers are read from unscaled parent cells.
  */
 
 import React, { useRef, useState, useEffect } from 'react';
@@ -108,13 +107,10 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
     function applyScales(mx: number) {
       const els = iconRefs.current;
 
-      // 1. Clear all transforms so getBoundingClientRect() returns unscaled rects
-      els.forEach(el => { if (el) el.style.transform = 'none'; });
-
-      // 2. Read unscaled centers (single reflow)
+      // Stable parent cells keep their layout during magnification.
       const centers = els.map(el => {
         if (!el) return -1;
-        const r = el.getBoundingClientRect();
+        const r = el.parentElement!.getBoundingClientRect();
         return r.left + r.width / 2;
       });
 
@@ -140,7 +136,7 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
           const tipW = tip.offsetWidth;
           tip.style.left = `${cx - tipW / 2}px`;
           // 12px gap: clear space between icon's scaled top edge and tooltip bottom.
-          tip.style.top = `${r.top - 12}px`;
+          tip.style.top = `${r.top - tip.offsetHeight - 12}px`;
         }
       }
     }
@@ -153,6 +149,7 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
     }
 
     function onPointerMove(e: PointerEvent) {
+      if (e.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       lastMx = e.clientX;
       if (rafId !== -1) return;
       rafId = requestAnimationFrame(() => {
@@ -194,6 +191,7 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
   }
 
   function handleMouseEnter(item: DockItemDef, idx: number) {
+    if (!window.matchMedia('(hover: hover)').matches) return;
     setTipLabel(item.label);
     setTipIdx(idx);
     setTipVisible(true);
@@ -233,16 +231,13 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
               // left/top set imperatively by rAF; start offscreen to prevent flash
               left: '-9999px',
               top: '0',
-              // translateY(-100%) moves tooltip up by its own height.
-              // Horizontal centering is done in JS (cx - tipW/2) so Framer Motion's
-              // transform animation does not overwrite a translateX here.
-              transform: 'translateY(-100%)',
+
               // relative so the ::after caret child can use position:absolute
               // (the caret div uses position:absolute relative to this element)
               whiteSpace: 'nowrap',
               pointerEvents: 'none',
               userSelect: 'none',
-              zIndex: 500,
+              zIndex: 520,
               background: 'rgba(22, 20, 26, 0.95)',
               backdropFilter: 'blur(12px)',
               border: '1px solid rgba(255,255,255,0.09)',
@@ -280,13 +275,13 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
       </AnimatePresence>
 
       <nav
-        aria-label="Application dock"
+        aria-label="Application dock" className="mac-dock"
         style={{
           position: 'fixed',
           bottom: '14px',
           left: '50%',
           transform: 'translateX(-50%)',
-          zIndex: 50,
+          zIndex: 510,
           overflow: 'visible',
         }}
       >
@@ -354,7 +349,7 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
                 <div
                   style={{
                     position: 'relative',
-                    width: `${BASE}px`,
+                    width: 'var(--icon-size, 54px)',
                     flexShrink: 0,
                     display: 'flex',
                     flexDirection: 'column',
@@ -367,8 +362,8 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
                   <div
                     ref={el => { iconRefs.current[idx] = el; }}
                     style={{
-                      width: `${BASE}px`,
-                      height: `${BASE}px`,
+                      width: 'var(--icon-size, 54px)',
+                      height: 'var(--icon-size, 54px)',
                       flexShrink: 0,
                       transformOrigin: 'bottom center',
                       transform: 'scale(1)',
@@ -400,7 +395,7 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
                         overflow: 'visible',
                       }}
                     >
-                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: `${BASE}px`, height: `${BASE}px` }}>
+                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 'var(--icon-size, 54px)', height: 'var(--icon-size, 54px)' }}>
                         {item.icon}
                       </span>
 

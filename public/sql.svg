@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260">
+<title>CipherSQLStudio sample query</title>
+<rect width="600" height="260" fill="#131922"/>
+<g font-family="Menlo,monospace" font-size="21" fill="#e6edf3">
+<text x="48" y="71"><tspan fill="#bb9af7">SELECT</tspan> region, COUNT(*)</text>
+<text x="48" y="105"><tspan fill="#bb9af7">FROM</tspan> deployments</text>
+<text x="48" y="139"><tspan fill="#bb9af7">GROUP BY</tspan> region;</text>
+<path d="M48 161H552" stroke="#364155"/>
+<text x="48" y="201" fill="#7dd3b0">✓  3 rows returned</text></g></svg>

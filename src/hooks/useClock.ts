@@ -32,18 +32,19 @@ export function useClock(): ClockState {
     const now = new Date();
     const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
 
+    let interval: ReturnType<typeof setInterval> | undefined;
     const timeout = setTimeout(() => {
       setState(buildClockState(new Date()));
 
       // Then tick every minute
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         setState(buildClockState(new Date()));
       }, 60_000);
 
-      return () => clearInterval(interval);
+
     }, msUntilNextMinute);
 
-    return () => clearTimeout(timeout);
+    return () => { clearTimeout(timeout); clearInterval(interval); };
   }, []);
 
   return state;

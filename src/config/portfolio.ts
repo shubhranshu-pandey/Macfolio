@@ -25,7 +25,7 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   imageUrl?: string;
-  status: 'live' | 'in-progress' | 'archived' | 'completed';
+  status: 'live' | 'in-progress' | 'archived' | 'completed' | 'planned';
   highlights?: string[];
   featured?: boolean;
 }
@@ -75,12 +75,12 @@ export interface PortfolioConfig {
 export const portfolioConfig: PortfolioConfig = {
   profile: {
     name: 'Shubhranshu Pandey',
-    firstName: 'Shubhranshu Pandey',
+    firstName: 'Shubhranshu',
     title: 'DevOps Engineer',
-    subtitle: 'DevOps Engineer · Developer · Problem Solver',
+    subtitle: 'Software Engineer · DevOps · Cloud',
     bio: 'DevOps Engineer. I love building things and helping others.',
-    longBio: `At the start of my academic journey in Computer Science, I began building practical, real-world projects with a strong focus on cloud and DevOps fundamentals. I enjoy working with technologies like AWS, Azure, Docker, Linux, and CI/CD tools to design reliable and scalable systems. Through hands-on projects, formal training, and my DevOps internship experience, I have developed a solid understanding of automation, cloud infrastructure, containerization, CI/CD, and deployment workflows. I enjoy continuously learning and applying engineering principles to solve real problems efficiently.`,
-    location: 'Bangalore, India',
+    longBio: `Software Engineer by profession, curious by default. I’m drawn to DevOps, reliability and automation. I enjoy learning by doing, exploring how systems work under the hood, and building things people actually find useful. A little obsessed with making things work better, even if it means spending three hours automating a five-minute task. No regrets.`,
+    location: 'Bengaluru, India',
     email: 'shubhranshu.pro@gmail.com',
     avatar: '/shubhranshu.jpg',
     availableForWork: true,
@@ -92,9 +92,9 @@ export const portfolioConfig: PortfolioConfig = {
   },
 
   resume: {
-    url: 'https://drive.google.com/file/d/1jxDU8EH3Ox8_NsLC3QPwvuunjjnsWnbR/view?usp=sharing',
-    downloadUrl: 'https://drive.usercontent.google.com/download?id=1jxDU8EH3Ox8_NsLC3QPwvuunjjnsWnbR&export=download&authuser=0&confirm=t&uuid=a9ea6133-2e66-4074-af3d-ff5ded62c577&at=AFYLz4NfGxXtBpy5nufIDAOmcbmU:1787988685466',
-    filename: 'Shubhranshu_Resume.pdf',
+    url: 'https://drive.google.com/file/d/1M9EHL_ThSu4ViJmP3J3HLwmS4ea9mBEl/view?usp=share_link',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=1M9EHL_ThSu4ViJmP3J3HLwmS4ea9mBEl',
+    filename: 'Shubhranshu_Pandey_DevOps_dec2026.pdf',
   },
 
   // ----------------------------------------------------------
@@ -102,11 +102,21 @@ export const portfolioConfig: PortfolioConfig = {
   // ----------------------------------------------------------
   experience: [
     {
+      id: 'current',
+      company: 'Mphasis',
+      logo: '/mphasis.png',
+      position: 'Associate Software Engineer · DevOps',
+      startDate: 'Nov 2026',
+      endDate: 'Present',
+      description: 'I joined Mphasis full-time in Bengaluru after my internship. My focus is on DevOps, particularly CI/CD, cloud infrastructure and monitoring.',
+      technologies: ['Linux', 'CI/CD', 'Cloud infrastructure', 'Monitoring'],
+    },
+    {
       id: 'exp-1',
       company: 'Mphasis',
       logo: '/mphasis.png',
       position: 'Associate Software Engineer Intern (DevOps)',
-      startDate: 'Jan 2026',
+      startDate: 'Dec 2025',
       endDate: 'Apr 2026',
       description:
         'Completed hands-on training on DevOps tools including Linux, Docker, Jenkins, Git, Terraform, and Nagios.',
@@ -124,7 +134,7 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'exp-2',
       company: 'Outlier AI',
       logo: '/outlier.webp',
-      position: 'AI Training Contributor',
+      position: 'Freelance AI Training Contributor',
       startDate: 'Nov 2024',
       endDate: 'Dec 2024',
       description:
@@ -140,8 +150,8 @@ export const portfolioConfig: PortfolioConfig = {
       company: 'Broadridge',
       logo: '/broadridge.png',
       position: 'Summer Training',
-      startDate: 'Jun 2025',
-      endDate: 'Jul 2025',
+      startDate: 'Jun 2024',
+      endDate: 'Jul 2024',
       description:
         'Completed comprehensive hands-on training on DevOps tools, practices, and cloud technologies.',
       technologies: ['Linux', 'Docker', 'Jenkins', 'Git', 'Terraform'],
@@ -153,95 +163,188 @@ export const portfolioConfig: PortfolioConfig = {
   // ----------------------------------------------------------
   projects: [
     {
-      id: 'project-1',
-      name: 'Lost & Found Portal',
-      shortDescription: 'Full-stack web app for reporting, browsing, and claiming lost and found items with a moderated approval workflow.',
-      longDescription:
-        'A comprehensive Lost & Found Portal built with Node.js, Express, React, and SQLite. Users can submit lost or found items, browse approved listings, and securely claim items. All submissions go through a moderation queue where admins can approve or reject content before it goes public. Features include role-based access control, real-time status updates, and a full RESTful API.',
-      technologies: ['React', 'Node.js', 'Express', 'SQLite', 'CSS'],
-      githubUrl: 'https://github.com/shubhranshu-pandey/Lost-and-Found',
-      liveUrl: '',
-      imageUrl: '/lostandfound.png',
-      status: 'completed',
-      highlights: [
-        'Moderated approval workflow: Pending → Approved → Claimed lifecycle for every submission',
-        'Secure moderator dashboard with role-based authentication',
-        'Full RESTful API with CRUD operations and status transitions',
-        'Responsive design that works across all device sizes',
+      "id": "project-1",
+      "name": "DigiChips",
+      "shortDescription": "Real-time chip balances for poker nights, synced across phones.",
+      "longDescription": "I built DigiChips for poker nights when nobody brings chips. Socket.IO keeps bets and balances in sync across phones. When the last player leaves, the server deletes the room from Redis.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Express",
+        "Socket.IO",
+        "Redis",
+        "Docker Compose"
       ],
-      featured: true,
+      "githubUrl": "https://github.com/shubhranshu-pandey/Poker-DigiChips",
+      "imageUrl": "/digichips.svg",
+      "status": "completed",
+      "highlights": [
+        "Next.js — Players join a room and place bets.",
+        "Express server — Checks balances and broadcasts room updates.",
+        "Redis — Stores players, balances and the pot. Empty rooms are deleted."
+      ]
     },
     {
-      id: 'project-2',
-      name: 'Serverless QR Code Generator',
-      shortDescription: 'Generate QR codes for any URL via a serverless AWS Lambda backend — codes are stored and served directly from S3.',
-      longDescription:
-        'A modern web app that generates QR codes for any URL using a serverless backend powered by AWS Lambda and S3. The backend is written in Python and uses the qrcode and Pillow libraries to generate QR images, which are then uploaded to an S3 bucket with public read access. The static frontend (HTML/CSS/JS) sends a POST request to the Lambda function URL and displays the returned S3-hosted image. Includes Docker support for serving the frontend via Nginx.',
-      technologies: ['AWS Lambda', 'Amazon S3', 'Python', 'HTML', 'CSS', 'JavaScript', 'Docker', 'Nginx'],
-      githubUrl: 'https://github.com/shubhranshu-pandey/Serverless-QR-Code-generator',
-      liveUrl: '',
-      imageUrl: '/qrcodegenerator.png',
-      status: 'completed',
-      highlights: [
-        'Fully serverless backend — no servers to provision or manage',
-        'QR codes stored on S3 and served via public URLs',
-        'Lambda function packaged with vendored dependencies for zero-setup deployment',
-        'Docker + Nginx setup included for self-hosted frontend deployments',
+      "id": "project-2",
+      "name": "Serverless QR Code Generator",
+      "shortDescription": "Generate a QR code with Python on AWS Lambda and serve it from S3.",
+      "longDescription": "Paste a URL and the browser displays a QR code. I used a Python function on AWS Lambda to generate the image and store it in S3, so there’s no web server to maintain.",
+      "technologies": [
+        "Python",
+        "AWS Lambda",
+        "S3",
+        "boto3",
+        "Docker"
       ],
-      featured: true,
+      "githubUrl": "https://github.com/shubhranshu-pandey/Serverless-QR-Code-generator",
+      "imageUrl": "/qrcodegenerator.png",
+      "status": "completed",
+      "highlights": [
+        "Browser — A static page collects the URL.",
+        "AWS Lambda — Python generates a QR code and returns the image URL after upload.",
+        "Amazon S3 — The browser loads the QR image directly from S3."
+      ]
     },
     {
-      id: 'project-3',
-      name: 'Where Is My Money Going?',
-      shortDescription: 'Upload your bank statement and instantly see where your money goes — categorized spending, trends, recurring payments, and insights in one dashboard.',
-      longDescription:
-        'A smart personal finance app that turns bank and credit-card statements into a clear picture of spending. Users upload a statement and the app extracts and categorizes transactions, identifies spending patterns, tracks recurring payments, and presents spending insights through an intuitive dashboard. Built to make personal finance transparent and actionable without any manual data entry.',
-      technologies: ['React', 'Node.js', 'Python', 'AWS'],
-      githubUrl: '',
-      liveUrl: '',
-      imageUrl: '',
-      status: 'in-progress',
-      highlights: [
-        'Automatic transaction extraction and categorization from uploaded statements',
-        'Spending pattern analysis with trend tracking over time',
-        'Recurring payment detection across billing cycles',
-        'Intuitive dashboard with category breakdowns and top merchant insights',
+      "id": "project-3",
+      "name": "CipherSQLStudio",
+      "shortDescription": "Practise SQL with live query results, hints and saved attempts.",
+      "longDescription": "I built a SQL practice app where learners can run queries, get hints and revisit past attempts. PostgreSQL runs the exercises while MongoDB stores assignments and progress.",
+      "technologies": [
+        "React",
+        "Monaco Editor",
+        "Express",
+        "PostgreSQL",
+        "MongoDB Atlas",
+        "Docker"
       ],
-      featured: true,
+      "githubUrl": "https://github.com/shubhranshu-pandey/CipherSQLStudio",
+      "imageUrl": "/sql.svg",
+      "status": "completed",
+      "highlights": [
+        "React + Monaco — Learners open an assignment and write SQL.",
+        "Node.js + Express — Routes exercise queries and saves each attempt.",
+        "PostgreSQL — Runs practice queries.",
+        "MongoDB Atlas — Stores users, assignments and attempts."
+      ]
     },
+    {
+      "id": "project-4",
+      "name": "Self-Healing Infrastructure",
+      "shortDescription": "A recovery experiment for DigiChips on Kubernetes.",
+      "longDescription": "I plan to run DigiChips on Kubernetes and test what happens when a container hangs or a pod disappears. I’ll measure how long recovery takes and check whether players can rejoin with their balances intact.",
+      "technologies": [
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Prometheus",
+        "Grafana",
+        "Alertmanager"
+      ],
+      "imageUrl": "/digichips-recovery.svg",
+      "status": "planned",
+      "highlights": [
+        "DigiChips on Kubernetes — Use Terraform to provision the environment, then deploy the app and configure health probes.",
+        "Recovery tests — Hang a container to test liveness restarts. Delete a pod to test replacement by the Deployment.",
+        "Prometheus — Chart recovery time in Grafana and route alerts through Alertmanager.",
+        "Player reconnect test — Compare balances in Redis before and after reconnecting."
+      ]
+    }
   ],
 
-  // ----------------------------------------------------------
-  // SKILLS
-  // ----------------------------------------------------------
   skills: [
     {
-      category: 'Languages',
-      skills: ['C++', 'C', 'Python', 'Bash'],
+      "category": "Cloud",
+      "skills": [
+        "AWS",
+        "Microsoft Azure",
+        "EC2",
+        "S3",
+        "AWS Lambda",
+        "IAM",
+        "VPC",
+        "Route 53",
+        "API Gateway",
+        "ECR",
+        "ECS",
+        "CloudFront",
+        "Auto Scaling",
+        "Serverless Architecture"
+      ]
     },
     {
-      category: 'Web Technologies',
-      skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js'],
+      "category": "CI/CD & automation",
+      "skills": [
+        "CI/CD",
+        "Azure DevOps",
+        "Jenkins",
+        "GitHub Actions",
+        "Terraform",
+        "CloudFormation",
+        "Ansible",
+        "Infrastructure as Code (IaC)",
+        "DevSecOps",
+        "SonarQube",
+        "Git",
+        "GitHub"
+      ]
     },
     {
-      category: 'DevOps & Cloud',
-      skills: ['AWS', 'Microsoft Azure', 'Docker', 'Linux', 'Terraform', 'Jenkins', 'Kubernetes', 'CI/CD', 'Prometheus', 'Grafana'],
+      "category": "Containers & networking",
+      "skills": [
+        "Docker",
+        "Docker Compose",
+        "Kubernetes",
+        "Nginx",
+        "Reverse Proxy",
+        "Load Balancing",
+        "DNS Management"
+      ]
     },
     {
-      category: 'Databases',
-      skills: ['MySQL', 'SQLite'],
+      "category": "Monitoring",
+      "skills": [
+        "Monitoring",
+        "Prometheus",
+        "Grafana",
+        "Alertmanager",
+        "Nagios",
+        "CloudWatch"
+      ]
     },
     {
-      category: 'Tools',
-      skills: ['GitHub', 'Git', 'Azure DevOps', 'Nginx'],
+      "category": "Programming & databases",
+      "skills": [
+        "Python",
+        "Bash",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "React",
+        "HTML",
+        "CSS",
+        "C++",
+        "C",
+        "Java",
+        "PostgreSQL",
+        "MongoDB",
+        "SQLite"
+      ]
     },
     {
-      category: 'Soft Skills',
-      skills: ['Problem-Solving', 'Team Player', 'Project Management', 'Adaptability'],
-    },
+      "category": "Systems & tools",
+      "skills": [
+        "Linux",
+        "Ubuntu",
+        "VS Code",
+        "Postman",
+        "Jira",
+        "ChatGPT"
+      ]
+    }
   ],
 
-  // ----------------------------------------------------------
   // INTERESTS
   // ----------------------------------------------------------
   interests: [

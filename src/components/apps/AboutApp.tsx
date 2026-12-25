@@ -42,6 +42,7 @@ const EDUCATION = [
 ];
 
 const CERTIFICATIONS = [
+  { name: 'AWS Certified Cloud Practitioner', date: 'Preparing' },
   { name: 'Azure Administrator Associate', date: 'March 2025' },
   { name: 'Google Cloud Fundamentals: Core Infrastructure', date: 'December 2024' },
   { name: 'Full-Stack Web Development', date: 'February 2024' },
@@ -140,7 +141,7 @@ export function AboutApp() {
             {/* Name + meta */}
             <div style={{ flex: 1, minWidth: 0 }}>
               <h1 style={{ fontSize: '18px', fontWeight: 700, color: C.textPrimary, margin: 0, lineHeight: 1.25, letterSpacing: '-0.02em' }}>
-                Hi, I'm {profile.firstName}.
+                Hi, I'm {profile.name}.
               </h1>
               <p style={{ fontSize: '13px', color: C.textSecondary, margin: '4px 0 0', fontWeight: 400 }}>
                 {profile.subtitle}
@@ -151,7 +152,7 @@ export function AboutApp() {
                   <MetaItem icon={<Mail size={11} />} text={profile.email} clickable />
                 </a>
                 {profile.availableForWork && (
-                  <MetaItem icon={<CheckCircle size={11} />} text="Available for work" green />
+                  <MetaItem icon={<CheckCircle size={11} />} text="Open to opportunities" green />
                 )}
               </div>
             </div>
@@ -166,7 +167,7 @@ export function AboutApp() {
           <SectionHeading>About</SectionHeading>
           <Card>
             <p style={{ fontSize: '13px', color: C.textSecondary, lineHeight: 1.65, margin: 0 }}>
-              {profile.longBio}
+              {profile.longBio} <a className="mac-link" href="https://portfolio.shubhranshu.in/blog" target="_blank" rel="noreferrer">Read my blog ↗</a>
             </p>
           </Card>
         </section>

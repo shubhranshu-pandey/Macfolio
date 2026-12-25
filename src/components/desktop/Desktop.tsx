@@ -62,6 +62,10 @@ const DESKTOP_ICON_DEFS = [
 export function Desktop() {
   const isMobile = useIsMobile();
   const [showWelcome, setShowWelcome] = useState(true);
+  const [wallpaper, setWallpaper] = useState(() => {
+    try { return localStorage.getItem('macfolio.wallpaper') || 'wallpaper1.jpg'; }
+    catch { return 'wallpaper1.jpg'; }
+  });
 
   const {
     windows,
@@ -76,6 +80,7 @@ export function Desktop() {
   } = useWindowManager();
 
   function handleOpenApp(id: AppId) {
+    setShowWelcome(false);
     const win = getWindow(id);
     if (win?.isOpen && !win.isMinimized) {
       focusWindow(id);
@@ -95,16 +100,21 @@ export function Desktop() {
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ zIndex: 1 }}>
       {/* Layer 0 — background */}
-      <DesktopBackground />
+      <DesktopBackground wallpaper={wallpaper} />
 
       {/* Layer 1 — top system bar */}
-      <TopBar />
+      <TopBar windows={windows} open={handleOpenApp} minimize={minimizeWindow}
+        maximize={maximizeWindow} close={closeWindow} wallpaper={wallpaper}
+        selectWallpaper={value => {
+          setWallpaper(value);
+          try { localStorage.setItem('macfolio.wallpaper', value); } catch { /* Private browsing */ }
+        }} />
 
       {/* Layer 2 — right-side desktop icon column (desktop only) */}
       {!isMobile && (
         <aside
-          className="fixed right-5 flex flex-col z-10 no-select"
-          style={{ top: '44px', gap: '18px' }}
+          className="desktop-files fixed right-5 flex flex-col z-10 no-select"
+          style={{ top: '44px', bottom: '18px' }}
           aria-label="Desktop shortcuts"
         >
           {DESKTOP_ICON_DEFS.map((item) => {
@@ -137,6 +147,7 @@ export function Desktop() {
       )}
 
       {/* Layer 3 — application windows */}
+      <div className="fixed inset-0 z-20 pointer-events-none">
       <WindowManager
         windows={windows}
         onClose={closeWindow}
@@ -146,6 +157,8 @@ export function Desktop() {
         onMove={moveWindow}
         isMobile={isMobile}
       />
+
+      </div>
 
       {/* Layer 4 — dock */}
       <Dock

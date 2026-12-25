@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WindowHeader } from './WindowHeader';
 import type { WindowState, WindowPosition, AppId } from '@/types/window';
@@ -24,14 +24,14 @@ function getMaximizedStyle(isMobile: boolean) {
       left: 0,
       top: TOPBAR_HEIGHT,
       width: '100vw',
-      height: `calc(100vh - ${TOPBAR_HEIGHT}px)`,
+      height: `calc(100dvh - ${TOPBAR_HEIGHT + 80}px)`,
     };
   }
   return {
     left: 8,
     top: TOPBAR_HEIGHT + 4,
     width: 'calc(100vw - 16px)',
-    height: `calc(100vh - ${TOPBAR_HEIGHT + 4 + DOCK_HEIGHT + 4}px)`,
+    height: `calc(100dvh - ${TOPBAR_HEIGHT + 4 + DOCK_HEIGHT + 4}px)`,
   };
 }
 
@@ -58,16 +58,24 @@ export function Window({
   useEffect(() => {
     if (!isActive || !isOpen || isMinimized) return;
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') handleClose();
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) handleClose();
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isActive, isOpen, isMinimized, handleClose]);
 
+  const [customSize, setCustomSize] = useState<typeof size>();
+  useEffect(() => { if (!isOpen) setCustomSize(undefined); }, [isOpen]);
+  const bounds = customSize ?? size;
   const positionStyle =
     isMaximized || isMobile
       ? getMaximizedStyle(isMobile)
-      : { left: position.x, top: position.y, width: size.width, height: size.height };
+      : {
+          left: `min(${position.x}px, max(0px, 100vw - ${bounds.width}px - 8px))`,
+          top: `min(${position.y}px, max(36px, 100dvh - ${bounds.height + DOCK_HEIGHT}px))`,
+          width: `min(${bounds.width}px, 100vw - 16px)`,
+          height: `min(${bounds.height}px, 100dvh - 136px)`,
+        };
 
   // ── Visual distinction between active / inactive windows ──────────────────
   // Active: stronger shadow, slightly lighter border, full content brightness
@@ -82,15 +90,16 @@ export function Window({
 
   return (
     <AnimatePresence>
-      {isOpen && !isMinimized && (
+      {isOpen && (
         <motion.div
           key={id}
           role="dialog"
-          aria-modal="true"
+          aria-hidden={isMinimized}
           aria-label={title}
-          className="fixed flex flex-col"
+          className="fixed flex flex-col pointer-events-auto mac-window"
           style={{
             ...positionStyle,
+            display: isMinimized ? 'none' : 'flex',
             zIndex,
             borderRadius: isMobile ? '0' : '10px',
             overflow: 'hidden',
@@ -114,7 +123,8 @@ export function Window({
           }}
           // Smooth ease-out — no spring bounce
           transition={{ duration: 0.21, ease: [0.0, 0.0, 0.2, 1.0] }}
-          onMouseDown={handleFocus}
+          onPointerDown={handleFocus}
+          onFocusCapture={isActive ? undefined : handleFocus}
         >
           <WindowHeader
             title={title}
@@ -138,6 +148,18 @@ export function Window({
           >
             {children}
           </div>
+          {!isMaximized && !isMobile && (
+            <div aria-hidden="true" className="mac-resize"
+              onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
+              onPointerMove={event => {
+                if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                const rect = event.currentTarget.parentElement!.getBoundingClientRect();
+                setCustomSize({
+                  width: Math.max(540, Math.min(event.clientX - rect.left + 5, window.innerWidth - rect.left - 8)),
+                  height: Math.max(310, Math.min(event.clientY - rect.top + 5, window.innerHeight - rect.top - DOCK_HEIGHT)),
+                });
+              }} />
+          )}
         </motion.div>
       )}
     </AnimatePresence>

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Github, ExternalLink, X, CheckCircle2 } from 'lucide-react';
 import type { Project } from '@/config/portfolio';
 
@@ -27,6 +27,7 @@ const C = {
 
 // Status badge colors — keep semantic meaning, no purple
 const STATUS_STYLES: Record<Project['status'], { label: string; color: string; bg: string }> = {
+  planned: { label: 'Planned', color: '#FFB340', bg: 'rgba(255,159,10,0.14)' },
   live: { label: 'Live', color: '#30D158', bg: 'rgba(48,209,88,0.12)' },
   completed: { label: 'Completed', color: '#A1A1A6', bg: 'rgba(161,161,166,0.12)' },
   'in-progress': { label: 'In Progress', color: '#FF9F0A', bg: 'rgba(255,159,10,0.12)' },
@@ -87,7 +88,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 
         {/* Image */}
         {project.imageUrl && (
-          <div style={{ width: '100%', height: '136px', borderRadius: '8px', overflow: 'hidden', background: C.imageBg, border: `1px solid ${C.cardBorder}` }}>
+          <div style={{ width: '100%', height: '136px', flexShrink: 0, borderRadius: '8px', overflow: 'hidden', background: C.imageBg, border: `1px solid ${C.cardBorder}` }}>
             <img src={project.imageUrl} alt={project.name}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
@@ -101,7 +102,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 
         {project.highlights && project.highlights.filter(h => !h.includes('YOUR_')).length > 0 && (
           <div>
-            <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: C.sectionTitle, marginBottom: '6px', fontFamily: C.font }}>Highlights</p>
+            <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: C.sectionTitle, marginBottom: '6px', fontFamily: C.font }}>{project.status === 'planned' ? 'Proposed architecture' : 'Architecture'}</p>
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '5px' }}>
               {project.highlights.filter(h => !h.includes('YOUR_')).map((h, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '12px', color: C.textSecondary, fontFamily: C.font }}>
@@ -162,11 +163,12 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 
 // ── Project card ──────────────────────────────────────────────────────────────
 export function ProjectCard({ project }: { project: Project }) {
-  const [showDetail, setShowDetail] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [hovered, setHovered] = useState(false);
   const status = STATUS_STYLES[project.status];
 
   return (
+    <>
     <motion.div
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
@@ -178,10 +180,12 @@ export function ProjectCard({ project }: { project: Project }) {
         boxShadow: hovered ? '0 4px 20px rgba(0,0,0,0.35)' : 'none',
         transition: 'background 0.15s, border-color 0.15s, box-shadow 0.15s',
       }}
-      onClick={() => setShowDetail(true)}
+      onClick={() => dialog.current?.showModal()}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && setShowDetail(true)}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dialog.current?.showModal(); }
+      }}
       aria-label={`View ${project.name} details`}
     >
       {/* Image area */}
@@ -237,12 +241,10 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* Detail overlay */}
-      <AnimatePresence>
-        {showDetail && (
-          <ProjectDetail project={project} onClose={() => setShowDetail(false)} />
-        )}
-      </AnimatePresence>
     </motion.div>
+    <dialog className="mac-detail" ref={dialog} aria-label={project.name}>
+      <ProjectDetail project={project} onClose={() => dialog.current?.close()} />
+    </dialog>
+    </>
   );
 }
