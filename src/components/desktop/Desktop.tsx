@@ -9,35 +9,6 @@ import { useWindowManager } from '@/hooks/useWindowManager';
 import type { AppId } from '@/types/window';
 import { portfolioConfig } from '@/config/portfolio';
 
-// ── Icon images for the desktop sidebar ──────────────────────────────────────
-function AboutSVG() {
-  return <img src="/macosaboutme.png" alt="About Me" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
-function ExperienceSVG() {
-  return <img src="/workexperience.png" alt="Experience" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
-function ProjectsSVG() {
-  return <img src="/projects.png" alt="Projects" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
-function ContactSVG() {
-  return <img src="/macoscontact.png" alt="Contact" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
-function ResumeSVG() {
-  return <img src="/resume.png" alt="Resume" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
-function GithubSVG() {
-  return <img src="/github.png" alt="GitHub" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
-function LinkedinSVG() {
-  return <img src="/linkedin.png" alt="LinkedIn" width="54" height="54" style={{ objectFit: 'contain', display: 'block' }} />;
-}
-
 // ── Mobile detection ──────────────────────────────────────────────────────────
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
@@ -51,11 +22,11 @@ function useIsMobile() {
 
 // ── Desktop icon definitions ──────────────────────────────────────────────────
 const DESKTOP_ICON_DEFS = [
-  { id: 'about' as AppId, label: 'About Me', icon: <AboutSVG /> },
-  { id: 'experience' as AppId, label: 'Experience', icon: <ExperienceSVG /> },
-  { id: 'projects' as AppId, label: 'Projects', icon: <ProjectsSVG /> },
-  { id: 'contact' as AppId, label: 'Contact', icon: <ContactSVG /> },
-  { id: 'resume' as AppId, label: 'Resume', icon: <ResumeSVG /> },
+  { id: 'about' as AppId, label: 'About Me' },
+  { id: 'experience' as AppId, label: 'Experience' },
+  { id: 'projects' as AppId, label: 'Projects' },
+  { id: 'contact' as AppId, label: 'Contact' },
+  { id: 'resume' as AppId, label: 'Resume' },
 ];
 
 // ── Desktop ───────────────────────────────────────────────────────────────────
@@ -124,7 +95,7 @@ export function Desktop() {
                 key={item.id}
                 id={item.id}
                 label={item.label}
-                icon={item.icon}
+                icon={<img src={`/icons/${item.id}.svg`} alt="" width={54} height={54} />}
                 isOpen={win?.isOpen ?? false}
                 onOpen={() => handleOpenApp(item.id)}
               />
@@ -134,13 +105,13 @@ export function Desktop() {
           <DesktopIcon
             id="github"
             label="GitHub"
-            icon={<GithubSVG />}
+            icon={<img src="/icons/github.svg" alt="" width={54} height={54} />}
             onOpen={() => handleExternalLink(portfolioConfig.socials.github)}
           />
           <DesktopIcon
             id="linkedin"
             label="LinkedIn"
-            icon={<LinkedinSVG />}
+            icon={<img src="/icons/linkedin.svg" alt="" width={54} height={54} />}
             onOpen={() => handleExternalLink(portfolioConfig.socials.linkedin)}
           />
         </aside>

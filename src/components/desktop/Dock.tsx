@@ -34,36 +34,24 @@ function scaleForDist(dist: number): number {
   return 1 + (MAX / BASE - 1) * t * t;
 }
 
-// ─── Icons ────────────────────────────────────────────────────────────────────
-
-function AboutIcon() { return <img src="/macosaboutme.png" alt="About Me" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function ExperienceIcon() { return <img src="/workexperience.png" alt="Experience" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function ProjectsIcon() { return <img src="/projects.png" alt="Projects" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function ContactIcon() { return <img src="/macoscontact.png" alt="Contact" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function ResumeIcon() { return <img src="/resume.png" alt="Resume" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function TerminalIcon() { return <img src="/macosterminal.png" alt="Terminal" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function GithubIcon() { return <img src="/github.png" alt="GitHub" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-function LinkedinIcon() { return <img src="/linkedin.png" alt="LinkedIn" width={BASE} height={BASE} style={{ objectFit: 'contain', display: 'block' }} />; }
-
 // ─── Items ────────────────────────────────────────────────────────────────────
 
 interface DockItemDef {
   id: IconId;
   label: string;
-  icon: React.ReactNode;
   isExternal?: boolean;
   href?: string;
 }
 
 const ITEMS: DockItemDef[] = [
-  { id: 'about', label: 'About Me', icon: <AboutIcon /> },
-  { id: 'experience', label: 'Experience', icon: <ExperienceIcon /> },
-  { id: 'projects', label: 'Projects', icon: <ProjectsIcon /> },
-  { id: 'contact', label: 'Contact', icon: <ContactIcon /> },
-  { id: 'resume', label: 'Resume', icon: <ResumeIcon /> },
-  { id: 'terminal', label: 'Terminal', icon: <TerminalIcon /> },
-  { id: 'github', label: 'GitHub', icon: <GithubIcon />, isExternal: true, href: portfolioConfig.socials.github },
-  { id: 'linkedin', label: 'LinkedIn', icon: <LinkedinIcon />, isExternal: true, href: portfolioConfig.socials.linkedin },
+  { id: 'about', label: 'About Me' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'resume', label: 'Resume' },
+  { id: 'terminal', label: 'Terminal' },
+  { id: 'github', label: 'GitHub', isExternal: true, href: portfolioConfig.socials.github },
+  { id: 'linkedin', label: 'LinkedIn', isExternal: true, href: portfolioConfig.socials.linkedin },
 ];
 
 const N = ITEMS.length;
@@ -396,7 +384,7 @@ export function Dock({ onOpen, onRestore, windows }: DockProps) {
                       }}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 'var(--icon-size, 54px)', height: 'var(--icon-size, 54px)' }}>
-                        {item.icon}
+                        <img src={`/icons/${item.id}.svg`} alt="" width={BASE} height={BASE} />
                       </span>
 
                       {isMinimized && (
