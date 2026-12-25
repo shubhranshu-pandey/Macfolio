@@ -43,17 +43,17 @@ A personal developer portfolio that looks and feels like a native macOS desktop 
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 20+ and npm (a supported LTS release is recommended)
 
 ### Local development
 
 ```bash
 # clone the repo
-git clone https://github.com/shubhranshu-pandey/<repo-name>.git
-cd <repo-name>/portfolio
+git clone https://github.com/shubhranshu-pandey/Macfolio.git
+cd Macfolio
 
 # install dependencies
-npm install
+npm ci
 
 # start the dev server
 npm run dev
@@ -69,6 +69,8 @@ npm run preview    # serve the build locally
 ```
 
 ### Docker
+
+Run these commands from the repository root with Docker running.
 
 ```bash
 # build the image
